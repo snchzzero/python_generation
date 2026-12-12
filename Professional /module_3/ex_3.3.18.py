@@ -5,20 +5,34 @@ file_path = 'diary.txt'
 
 def get_date(line: str) -> Optional[datetime]:
     try:
-        return datetime.strptime(line.strip(), '%d.%m.%Y; %H:%M')
+        date_time = datetime.strptime(line.strip(), '%d.%m.%Y; %H:%M')
+        return date_time
     except ValueError:
         return None
+
+def handler_result(dates: list, result_dict: dict):
+    for date in dates:
+        #print(result_dict[date])
+        result_date = result_dict[date][0].strip()
+        print(result_date)
+        if date != dates[-1]:
+            result_text = ''.join(result_dict[date][1:])
+            print(result_text.strip())
+            print()
+        else:
+            result_dict[date][-1] = result_dict[date][-1].replace('\n', '')
+            #print('----1', result_dict[date][-1])
+            result_text = ''.join(result_dict[date][1:])
+            #print(result_dict[date])
+            print(result_text.strip())
+
 
 def cosmo_book():
     result_dict = {}
 
     with open(file_path, 'r') as file:
-        #lines = file.readlines()
-        #print(lines)
         date = None
         for line in file:
-
-            print(line)
 
             if not date:
                 date = get_date(line)
@@ -29,24 +43,10 @@ def cosmo_book():
                 continue
 
             result_dict[date].append(line)
-        print(result_dict)
+
         dates = list(result_dict.keys())
-        print(type(dates[0]))
-        dates.sort(reverse=True)
-        print(dates)
-        #new = result_dict.sorted(key=lambda x: x[0], reverse=True)
-        #new =sorted(result_dict, key=lambda x: x, reverse=False)
-        #print(new)
+        dates.sort(reverse=False)
 
-        dt1 = datetime(2015, 10, 24, 12, 36, 9)
-        dt2 = datetime(2015, 11, 24, 12, 36, 9)
-        dt3 = datetime(1900, 7, 18)
-        dt4 = datetime(2014, 5, 27)
-        dt_list = [dt1, dt2, dt3, dt4]
-
-        dt_list.sort(reverse=True)
-        print(dt_list)
-
-
+        handler_result(dates, result_dict)
 
 cosmo_book()
