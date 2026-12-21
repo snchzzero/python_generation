@@ -11,7 +11,7 @@ def coworkers_(count: str):
             coworkers[date] = 1
     max_ = max(coworkers.values())
     coworkers_1 = {date: value for date, value in coworkers.items() if value == max_}
-    coworkers_1 = dict(sorted(coworkers_1.items(), key=lambda x: x[0]), reverse=True)
+    coworkers_1 = dict(sorted(coworkers_1.items(), key=lambda x: x[0], reverse=False))
 
     for date, value in coworkers_1.items():
         print(date.strftime('%d.%m.%Y'))
